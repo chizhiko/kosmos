@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Космический шалман | Игра на скорость</title>
+    <style>
+        * {
+            user-select: none; /* чтобы текст не выделялся при кликах */
+        }
+        
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0f2a, #0a1a3a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .game-container {
+            background: rgba(0,0,0,0.5);
+            border-radius: 50px;
+            padding: 20px;
+            box-shadow: 0 0 50px rgba(0,255,255,0.3);
+        }
+        
+        canvas {
+            display: block;
+            margin: 0 auto;
+            border-radius: 30px;
+            box-shadow: 0 0 30px cyan;
+            cursor: crosshair;
+        }
+        
+        .info-panel {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding: 15px 30px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 60px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #0ff;
+            text-shadow: 0 0 5px blue;
+        }
+        
+        .lives span {
+            font-size: 32px;
+            margin-right: 5px;
+        }
+        
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        button {
+            background: #1e2a5e;
+            border: none;
+            padding: 12px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: monospace;
+            box-shadow: 0 5px 0 #0a0f2a;
+        }
+        
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #0a0f2a;
+        }
+        
+        .bonus-timer {
+            background: gold;
+            color: black;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+<div>
+    <div class="game-container">
+        <div class="info-panel">
+            <div class="lives">💙 Жизни: <span id="livesDisplay">❤️ ❤️ ❤️</span></div>
+            <div>⭐ Очки: <span id="scoreDisplay">0</span></div>
+        </div>
+        
+        <canvas id="gameCanvas" width="900" height="500"></canvas>
+        
+        <div class="controls">
+            <button id="resetBtn">🔄 Новая игра</button>
+            <div class="bonus-timer">🎁 БОНУС через <span id="bonusTimer">0</span> сек</div>
+        </div>
+    </div>
+</div>
+
+<script src="script2.js"></script>
+</body>
+</html>
